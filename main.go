@@ -206,7 +206,7 @@ func main() {
 	var contacts []Contact
 	number := make(map[string]string)
 	fmt.Println("1. Add Contact\n2. List Contacts\n3. Search Contact\n4. Delete Contact\n5. Exit")
-	for i := 0; i < 1; {
+	for {
 		var input int
 		fmt.Println("\nWhat do you want to perform?")
 		fmt.Scanf("%d", &input)
@@ -263,6 +263,10 @@ func main() {
 				break
 			}
 			search = strings.ToLower(strings.TrimSpace(input))
+			if len(search) < 1 {
+				fmt.Println("Search cant be empty")
+				break
+			}
 			var searchMatch []Contact
 
 			for _, v := range contacts {
@@ -302,6 +306,7 @@ func main() {
 			} else {
 				contacts = filterContact(contacts, phone, number[phone])
 				delete(number, phone)
+				fmt.Println("Contact deleted")
 			}
 		case 5:
 			fmt.Println("Closing the Program")
